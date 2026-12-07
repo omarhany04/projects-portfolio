@@ -281,6 +281,132 @@ export const projects = [
     tech: [".NET", "C#", "BCrypt", "RBAC", "NUnit", "Security Testing"]
   },
   {
+    id: "os-backup-restore",
+    title: "Backup & Restore System",
+    subtitle: "Versioned Linux backup automation",
+    category: "Operating Systems",
+    featured: false,
+    mark: "BR",
+    color: "#14b8a6",
+    image: null,
+    demoUrl: null,
+    githubUrl: "https://github.com/FOE-AlexU-OS/os25f-lab2-omarhany04",
+    demoLabel: "Live Demo",
+    description:
+      "A Bash-based backup system that monitors a source directory, creates timestamped snapshots when files change, limits retained versions, and restores earlier or later states interactively.",
+    highlights: [
+      "Change detection and automatic timestamped backup creation",
+      "Configurable polling interval and maximum retained backup count",
+      "Backward and forward version navigation with cron scheduling support"
+    ],
+    tech: ["Bash", "Linux", "Cron", "Shell Scripting", "File Systems", "Automation"]
+  },
+  {
+    id: "os-mini-shell",
+    title: "Mini Unix Shell",
+    subtitle: "POSIX command interpreter in C++",
+    category: "Operating Systems",
+    featured: false,
+    mark: "SH",
+    color: "#22c55e",
+    image: null,
+    demoUrl: null,
+    githubUrl: "https://github.com/FOE-AlexU-OS/lab3-new-mini-shell-omarhany04",
+    demoLabel: "Live Demo",
+    description:
+      "A Unix-style shell that parses and executes commands with pipelines, input and output redirection, background processes, wildcard expansion, built-in commands, and child-process logging.",
+    highlights: [
+      "Multi-command pipelines implemented with fork, pipe, dup2, and execvp",
+      "Input, output, append, and error redirection plus background execution",
+      "Wildcard expansion, cd and exit built-ins, and automated shell test cases"
+    ],
+    tech: ["C++", "POSIX", "Processes", "Pipes", "I/O Redirection", "Linux"]
+  },
+  {
+    id: "os-pthreads-algorithms",
+    title: "Pthreads Algorithms",
+    subtitle: "Parallel sorting and matrix multiplication",
+    category: "Operating Systems",
+    featured: false,
+    mark: "PT",
+    color: "#0ea5e9",
+    image: null,
+    demoUrl: null,
+    githubUrl: "https://github.com/FOE-AlexU-OS/lab-4-threads-omarhany04",
+    demoLabel: "Live Demo",
+    description:
+      "A pair of multithreaded C programs exploring POSIX threads through recursive merge sort and matrix multiplication with per-element and per-row execution strategies.",
+    highlights: [
+      "Recursive merge sort that creates threads for the left and right partitions",
+      "Matrix multiplication using one thread per output element or per row",
+      "Execution-time measurements for comparing parallelization strategies"
+    ],
+    tech: ["C", "Pthreads", "Multithreading", "Merge Sort", "Matrix Multiplication", "Linux"]
+  },
+  {
+    id: "os-producer-consumer",
+    title: "Commodity Producer–Consumer",
+    subtitle: "Concurrent market data monitor",
+    category: "Operating Systems",
+    featured: false,
+    mark: "PC",
+    color: "#f59e0b",
+    image: null,
+    demoUrl: null,
+    githubUrl: "https://github.com/FOE-AlexU-OS/lab5-consumer-producer-problem-omar-hany-mohamed-khamis",
+    demoLabel: "Live Demo",
+    description:
+      "A synchronized producer–consumer system where commodity-price producers publish to a shared circular buffer and a terminal dashboard consumes updates and calculates rolling averages.",
+    highlights: [
+      "System V shared memory for a bounded, multi-process circular buffer",
+      "Semaphore-based mutex, empty, and full coordination without busy waiting",
+      "Live commodity dashboard with recent-price averages and trend indicators"
+    ],
+    tech: ["C++", "Shared Memory", "Semaphores", "IPC", "Concurrency", "Linux"]
+  },
+  {
+    id: "os-docker-manager",
+    title: "Dockerized User Manager",
+    subtitle: "Three-tier containerized application",
+    category: "Operating Systems",
+    featured: false,
+    mark: "DK",
+    color: "#38bdf8",
+    image: null,
+    demoUrl: "https://hub.docker.com/r/omarhany04/oslab-frontend",
+    githubUrl: "https://github.com/FOE-AlexU-OS/lab6-docker-lab-omarhany04",
+    demoLabel: "Docker Image",
+    description:
+      "A Docker Compose application that connects a React frontend, Express API, and MySQL database for creating and listing users, with persistent storage and CSV export.",
+    highlights: [
+      "Separate frontend, backend, and database containers on a private bridge network",
+      "REST endpoints backed by a MySQL connection pool and persistent database volume",
+      "Bind-mounted CSV export plus published Docker Hub images for each service"
+    ],
+    tech: ["Docker", "Docker Compose", "React", "Express", "MySQL", "REST API", "Vite"]
+  },
+  {
+    id: "os-cpu-scheduling",
+    title: "CPU Scheduling Simulator",
+    subtitle: "Traceable scheduling algorithm engine",
+    category: "Operating Systems",
+    featured: false,
+    mark: "CPU",
+    color: "#8b5cf6",
+    image: null,
+    demoUrl: "https://hub.docker.com/r/omarhany04/cpu-scheduling",
+    githubUrl: "https://github.com/FOE-AlexU-OS/lab7-cpu-scheduling-lab-omarhany04",
+    demoLabel: "Docker Image",
+    description:
+      "A C++ simulator for comparing eight CPU scheduling policies through detailed execution timelines and statistical reports, packaged as a reproducible Docker image.",
+    highlights: [
+      "FCFS, Round Robin, SPN, SRT, HRRN, FB-1, FB-2i, and Aging policies",
+      "Trace mode for timeline visualization and stats mode for performance metrics",
+      "Extensive input-output fixtures plus Makefile and Docker workflows"
+    ],
+    tech: ["C++", "CPU Scheduling", "Algorithms", "Docker", "Make", "Testing"]
+  },
+  {
     id: "machine-learning-projects",
     title: "Machine Learning Projects",
     subtitle: "Classical ML and neural network experiments",
