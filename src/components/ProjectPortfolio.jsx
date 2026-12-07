@@ -309,8 +309,7 @@ const ProjectPortfolio = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
             >
-              <p className="font-mono text-sm font-semibold uppercase text-teal-300">CV Project Index</p>
-              <h1 className="mt-4 font-display text-4xl font-black text-white sm:text-5xl md:text-6xl">
+              <h1 className="font-display text-4xl font-black text-white sm:text-5xl md:text-6xl">
                 Omar Hany Projects
               </h1>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-white/62">
