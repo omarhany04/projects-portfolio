@@ -6,6 +6,87 @@ export const owner = {
   email: "omarhanyy24@gmail.com"
 };
 
+export const productionProjects = [
+  {
+    id: "zand-plus",
+    title: "Zand Plus",
+    domain: "zandplus.com",
+    url: "https://zandplus.com/",
+    sector: "Fashion Commerce",
+    mark: "Z+",
+    logo: "/logos/production/zandplus.webp",
+    color: "#f97316",
+    description:
+      "A premium women's denim storefront with product variants, curated collections, quick shopping flows, editorial content, and clear delivery and return experiences.",
+    features: ["Fashion e-commerce", "Product variants", "Editorial content"]
+  },
+  {
+    id: "ammar-marketing",
+    title: "Ammar Marketing",
+    domain: "ammarmarketing.com",
+    url: "https://ammarmarketing.com/",
+    sector: "Agency Platform",
+    mark: "AM",
+    logo: "/logos/production/ammar-marketing.png",
+    color: "#38bdf8",
+    description:
+      "A bilingual, arcade-inspired agency website presenting nine service lines, a filterable work portfolio, client proof, company story, FAQs, and conversion-focused contact flows.",
+    features: ["Arabic & English", "Portfolio showcase", "Lead generation"]
+  },
+  {
+    id: "afnan-builder",
+    title: "Afnan Builder",
+    domain: "afnanbuilder.com",
+    url: "https://afnanbuilder.com/",
+    sector: "Construction",
+    mark: "AB",
+    logo: "/logos/production/afnan-builder.png",
+    color: "#eab308",
+    description:
+      "A construction company website presenting more than 30 years of expertise across interior and exterior work, consulting, project galleries, and direct inquiry paths.",
+    features: ["Service showcase", "Project galleries", "Lead capture"]
+  },
+  {
+    id: "arabety-market",
+    title: "Arabety Market",
+    domain: "arabetymarket.com",
+    url: "https://arabetymarket.com/",
+    sector: "Auto Marketplace",
+    mark: "AR",
+    logo: "/logos/production/arabety-market.png",
+    color: "#22c55e",
+    description:
+      "An Arabic-first automotive marketplace for shopping parts by category, vehicle brand, and offer, with vendor onboarding, cart, account, and secure order flows.",
+    features: ["Multi-vendor marketplace", "Arabic RTL", "Automotive catalog"]
+  },
+  {
+    id: "sweats-egypt",
+    title: "Sweats Egypt",
+    domain: "sweatsegypt.com",
+    url: "https://sweatsegypt.com/",
+    sector: "Kids Commerce",
+    mark: "SW",
+    logo: "/logos/production/sweats-egypt.png",
+    color: "#ec4899",
+    description:
+      "A bilingual kids' homewear store with gender, age, and product-type discovery, product variants, customer accounts, cart, and responsive Arabic shopping flows.",
+    features: ["Bilingual storefront", "Age-based discovery", "E-commerce"]
+  },
+  {
+    id: "senator-shop",
+    title: "Senator Shop",
+    domain: "senatorshop.com",
+    url: "https://senatorshop.com/",
+    sector: "Retail & Service",
+    mark: "SN",
+    logo: "/logos/production/senator-shop.png",
+    color: "#8b5cf6",
+    description:
+      "A bilingual mobile and accessories storefront combining product sales, cash-on-delivery ordering, nationwide shipping, repair booking, and physical branch discovery.",
+    features: ["Online commerce", "Repair booking", "Branch integration"]
+  }
+];
+
 export const projects = [
   {
     id: "shipstack",

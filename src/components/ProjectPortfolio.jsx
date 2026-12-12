@@ -5,12 +5,13 @@ import {
   FaCheck,
   FaExternalLinkAlt,
   FaGithub,
+  FaGlobe,
   FaLinkedinIn,
   FaPlayCircle,
   FaSearch,
   FaTimes
 } from "react-icons/fa";
-import { owner, projects } from "../data/projectsData";
+import { owner, productionProjects, projects } from "../data/projectsData";
 
 const categories = ["All", ...Array.from(new Set(projects.map((project) => project.category)))];
 const featuredProjectOrder = [
@@ -208,6 +209,90 @@ const ProjectCard = ({ project, index, isViewed, onProjectAction }) => (
   </motion.article>
 );
 
+const ProductionProjectCard = ({ project, index, isViewed, onProjectAction }) => (
+  <motion.article
+    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-slate-950/70 p-5 shadow-xl shadow-black/10 transition hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.045]"
+    initial={{ opacity: 0, y: 18 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ delay: Math.min(index * 0.055, 0.25), duration: 0.4 }}
+  >
+    <div
+      className="absolute inset-x-0 top-0 h-px opacity-80"
+      style={{ background: `linear-gradient(90deg, transparent, ${project.color}, transparent)` }}
+    />
+    <div className="flex items-start justify-between gap-4">
+      <div
+        className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white font-display text-lg font-black"
+        style={{ borderColor: `${project.color}45`, color: project.color }}
+      >
+        {project.logo ? (
+          <img
+            src={project.logo}
+            alt={`${project.title} logo`}
+            className="h-full w-full object-contain p-1.5"
+            loading="lazy"
+          />
+        ) : (
+          project.mark
+        )}
+      </div>
+      <div className="flex flex-wrap justify-end gap-2">
+        <span className="rounded-md border border-white/10 bg-white/[0.035] px-2 py-1 font-mono text-[10px] uppercase text-white/48">
+          {project.sector}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300/20 bg-emerald-400/10 px-2 py-1 font-mono text-[10px] uppercase text-emerald-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+          Live
+        </span>
+        {isViewed ? (
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-emerald-300/25 bg-emerald-400 text-slate-950"
+            title="Viewed"
+            aria-label="Viewed website"
+          >
+            <FaCheck className="text-xs" />
+          </span>
+        ) : null}
+      </div>
+    </div>
+
+    <div className="mt-5">
+      <h3 className="font-display text-xl font-bold text-white">{project.title}</h3>
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onProjectAction}
+        className="mt-1 inline-flex items-center gap-2 text-sm transition hover:text-white"
+        style={{ color: project.color }}
+      >
+        <FaGlobe className="text-xs" />
+        {project.domain}
+      </a>
+      <p className="mt-4 text-sm leading-6 text-white/58">{project.description}</p>
+    </div>
+
+    <div className="mt-5 flex flex-wrap gap-2">
+      {project.features.map((feature) => (
+        <span key={feature} className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-white/52">
+          {feature}
+        </span>
+      ))}
+    </div>
+
+    <div className="mt-auto flex items-end justify-between gap-4 border-t border-white/8 pt-5">
+      <div>
+        <p className="text-xs font-semibold text-white/70">Sole developer</p>
+        <p className="mt-1 text-[11px] text-white/34">Private source · Production system</p>
+      </div>
+      <ActionLink href={project.url} icon={FaExternalLinkAlt} onClick={onProjectAction}>
+        Visit website
+      </ActionLink>
+    </div>
+  </motion.article>
+);
+
 const ProjectPortfolio = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [query, setQuery] = useState("");
@@ -228,8 +313,7 @@ const ProjectPortfolio = () => {
     .sort((firstProject, secondProject) => {
       return featuredProjectOrder.indexOf(firstProject.id) - featuredProjectOrder.indexOf(secondProject.id);
     });
-  const liveCount = projects.filter((project) => project.demoUrl).length;
-  const githubCount = projects.filter((project) => project.githubUrl).length;
+  const liveCount = projects.filter((project) => project.demoUrl).length + productionProjects.length;
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -313,8 +397,8 @@ const ProjectPortfolio = () => {
                 Omar Hany Projects
               </h1>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-white/62">
-                A focused portfolio of shipped web apps, AI products, backend systems, data projects, security work,
-                and embedded prototypes.
+                A focused portfolio of live production websites, shipped web apps, AI products, backend systems,
+                data projects, security work, and embedded prototypes.
               </p>
             </motion.div>
 
@@ -325,9 +409,9 @@ const ProjectPortfolio = () => {
               transition={{ delay: 0.12, duration: 0.4 }}
             >
               {[
-                { label: "Projects", value: projects.length },
-                { label: "Live demos", value: liveCount },
-                { label: "GitHub links", value: githubCount },
+                { label: "Portfolio projects", value: projects.length + productionProjects.length },
+                { label: "Production websites", value: productionProjects.length },
+                { label: "Live experiences", value: liveCount },
                 { label: "Categories", value: categories.length - 1 }
               ].map((stat) => (
                 <div key={stat.label} className="rounded-lg border border-white/10 bg-white/[0.035] p-4">
@@ -347,16 +431,53 @@ const ProjectPortfolio = () => {
                 <h2 className="mt-2 font-display text-2xl font-bold text-white md:text-3xl">Featured Projects</h2>
               </div>
               <a
-                href="#directory"
+                href="#production"
                 className="hidden h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-sm font-semibold text-white/70 transition hover:border-white/25 hover:text-white sm:inline-flex"
               >
-                Directory
+                Production work
                 <FaArrowRight className="text-xs" />
               </a>
             </div>
             <div className="space-y-5">
               {featuredProjects.map((project, index) => (
                 <FeaturedProject
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  isViewed={viewedProjectIds.includes(project.id)}
+                  onProjectAction={() => markProjectViewed(project.id)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="production" className="relative overflow-hidden border-b border-white/10 py-14">
+          <div className="grid-pattern absolute inset-0 opacity-[0.05]" />
+          <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
+            <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-3xl">
+                <p className="font-mono text-xs font-semibold uppercase text-teal-300">Commercial Work</p>
+                <h2 className="mt-2 font-display text-2xl font-bold text-white md:text-3xl">
+                  Solo-Built. Live in Production.
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-white/55 md:text-base">
+                  Commercial websites I designed, developed, and launched end-to-end as the sole developer. Their
+                  source repositories are private; the live products are available to explore below.
+                </p>
+              </div>
+              <a
+                href="#directory"
+                className="inline-flex h-10 w-fit items-center gap-2 rounded-lg border border-white/10 px-3 text-sm font-semibold text-white/70 transition hover:border-white/25 hover:text-white"
+              >
+                Project directory
+                <FaArrowRight className="text-xs" />
+              </a>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {productionProjects.map((project, index) => (
+                <ProductionProjectCard
                   key={project.id}
                   project={project}
                   index={index}
