@@ -67,7 +67,7 @@ const ViewedBadge = () => (
 const ProjectVisual = ({ project, compact = false, stretch = false }) => (
   <div
     className={`flex flex-col overflow-hidden rounded-lg border border-white/10 ${
-      compact ? "h-36" : stretch ? "h-56 md:h-full md:self-stretch" : "h-52 md:h-56"
+      compact ? "h-36" : stretch ? "h-48 md:h-56 md:self-start" : "h-52 md:h-56"
     }`}
     style={{ background: getInitialsBackground(project) }}
   >
@@ -101,16 +101,16 @@ const ProjectVisual = ({ project, compact = false, stretch = false }) => (
 
 const FeaturedProject = ({ project, index, isViewed, onProjectAction }) => (
   <motion.article
-    className="relative grid items-stretch gap-5 rounded-lg border border-white/10 bg-white/[0.035] p-3 shadow-2xl shadow-black/20 backdrop-blur md:grid-cols-[320px_1fr] md:p-4 lg:grid-cols-[360px_1fr]"
+    className="relative grid items-start gap-4 rounded-lg border border-white/10 bg-white/[0.035] p-3 shadow-2xl shadow-black/20 backdrop-blur md:grid-cols-[240px_1fr] lg:grid-cols-[280px_1fr]"
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ delay: index * 0.06, duration: 0.45 }}
   >
     <ProjectVisual project={project} stretch />
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex h-full flex-col gap-3">
       <div>
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
           <span
             className="rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase"
             style={{ backgroundColor: `${project.color}1f`, color: project.color }}
@@ -119,28 +119,28 @@ const FeaturedProject = ({ project, index, isViewed, onProjectAction }) => (
           </span>
           <span className="font-mono text-xs text-white/35">{project.subtitle}</span>
         </div>
-        <h2 className="font-display text-2xl font-bold text-white">{project.title}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-white/62">
+        <h2 className="font-display text-xl font-bold text-white">{project.title}</h2>
+        <p className="mt-1.5 max-w-3xl text-sm leading-5 text-white/62">
           {project.description}
         </p>
-        <ul className="mt-4 space-y-1.5">
+        <ul className="mt-3 space-y-1">
           {project.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-3 text-sm leading-5 text-white/58">
+            <li key={highlight} className="flex gap-2.5 text-[13px] leading-5 text-white/58">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: project.color }} />
               <span>{highlight}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="mt-auto">
-        <div className="mb-3 flex flex-wrap gap-2">
+      <div className="mt-auto flex flex-col gap-2 xl:flex-row xl:items-end xl:justify-between">
+        <div className="flex flex-wrap gap-1.5">
           {project.tech.slice(0, 8).map((tech) => (
-            <span key={tech} className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/56">
+            <span key={tech} className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-[11px] text-white/56">
               {tech}
             </span>
           ))}
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex shrink-0 flex-wrap gap-3">
           <ActionLink
             href={project.demoUrl}
             icon={project.demoLabel === "Demo Video" ? FaPlayCircle : FaExternalLinkAlt}
