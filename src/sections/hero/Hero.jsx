@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiArrowDown, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { owner } from "../../data/projectsData";
 import { stats } from "../../lib/portfolio";
 import CountUp from "../../ui/CountUp";
-import Magnetic from "../../ui/Magnetic";
 import { EASE_OUT_EXPO } from "../../ui/Reveal";
 import { Serif } from "../../ui/SectionHeading";
 import DotField from "./DotField";
@@ -95,7 +93,7 @@ const Hero = () => (
             <span className="relative h-2 w-2 rounded-full bg-volt" />
           </span>
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
-            {owner.name} <span className="text-white/30">/</span> {owner.role}
+            {owner.role}
           </span>
         </motion.div>
 
@@ -116,38 +114,6 @@ const Hero = () => (
           A curated index of {stats.total} projects: live commercial websites, AI products, full-stack platforms,
           backend systems and low-level OS work, each designed, engineered and shipped end to end.
         </motion.p>
-
-        <motion.div {...fadeUp(0.62)} className="mt-10 flex flex-wrap items-center gap-2 sm:gap-3">
-          <Magnetic>
-            <a
-              href="#work"
-              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full bg-volt pl-6 pr-2 text-sm font-semibold text-ink shadow-[0_10px_40px_-10px_rgba(198,255,61,0.6)] transition-shadow hover:shadow-[0_14px_50px_-8px_rgba(198,255,61,0.8)]"
-            >
-              <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-              <span className="relative">See the work</span>
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-ink text-volt transition-transform duration-500 group-hover:rotate-[-45deg]">
-                <FiArrowDown />
-              </span>
-            </a>
-          </Magnetic>
-          {[
-            { href: owner.github, label: "GitHub", icon: FiGithub },
-            { href: owner.linkedin, label: "LinkedIn", icon: FiLinkedin },
-            { href: `mailto:${owner.email}`, label: "Email", icon: FiMail }
-          ].map(({ href, label, icon: Icon }) => (
-            <Magnetic key={label} strength={0.4}>
-              <a
-                href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noreferrer"
-                aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/70 backdrop-blur transition hover:border-white/40 hover:bg-white/10 hover:text-mist sm:h-12 sm:w-12"
-              >
-                <Icon />
-              </a>
-            </Magnetic>
-          ))}
-        </motion.div>
       </div>
 
       <div className="relative flex items-center justify-center lg:justify-end">

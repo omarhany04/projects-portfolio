@@ -117,7 +117,7 @@ export const projects = [
     featured: true,
     mark: "LB",
     color: "#f97316",
-    image: "/logos/LiteBite Logo.png",
+    image: "/logos/LiteBite Icon.png",
     demoUrl: "https://litebite-eg.vercel.app/",
     githubUrl: "https://github.com/omarhany04/LiteBite",
     demoLabel: "Live Demo",

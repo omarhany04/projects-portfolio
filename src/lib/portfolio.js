@@ -14,11 +14,19 @@ export const featuredProjects = projects
   .filter((project) => project.featured)
   .sort((a, b) => featuredProjectOrder.indexOf(a.id) - featuredProjectOrder.indexOf(b.id));
 
-export const categories = ["All", ...Array.from(new Set(projects.map((project) => project.category)))];
+// The "More projects" section lists only what isn't already featured above it.
+export const archiveProjects = projects.filter((project) => !project.featured);
 
-export const categoryCounts = categories.reduce((counts, category) => {
+export const archiveCategories = [
+  "All",
+  ...Array.from(new Set(archiveProjects.map((project) => project.category)))
+];
+
+export const archiveCategoryCounts = archiveCategories.reduce((counts, category) => {
   counts[category] =
-    category === "All" ? projects.length : projects.filter((project) => project.category === category).length;
+    category === "All"
+      ? archiveProjects.length
+      : archiveProjects.filter((project) => project.category === category).length;
   return counts;
 }, {});
 
@@ -26,7 +34,7 @@ export const stats = {
   total: projects.length + productionProjects.length,
   production: productionProjects.length,
   live: projects.filter((project) => project.demoUrl).length + productionProjects.length,
-  categories: categories.length - 1
+  categories: new Set(projects.map((project) => project.category)).size
 };
 
 export const hexToRgba = (hex, alpha = 1) => {

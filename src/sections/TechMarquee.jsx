@@ -83,9 +83,8 @@ const MarqueeRow = ({ items, reverse = false, duration }) => (
 /** Two opposite-scrolling rows of the tools used across the projects. */
 const TechMarquee = () => (
   <section aria-label="Technologies" className="relative border-y border-white/[0.06] bg-ink-900/60 py-10">
-    <div className="shell mb-7 flex items-center justify-between gap-6">
+    <div className="shell mb-7">
       <span className="eyebrow">Toolbox across the work</span>
-      <span className="hidden font-mono text-[11px] text-white/30 sm:block">hover to pause</span>
     </div>
     <div className="flex flex-col gap-3">
       <MarqueeRow items={rowOne} duration={45} />

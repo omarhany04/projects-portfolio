@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { owner } from "../data/projectsData";
 import { EASE_OUT_EXPO } from "../ui/Reveal";
 
 const links = [
-  { id: "work", label: "Work", short: "Work" },
+  { id: "work", label: "Featured", short: "Featured" },
   { id: "production", label: "Production", short: "Live" },
-  { id: "archive", label: "Archive", short: "All" }
+  { id: "archive", label: "More", short: "More" }
 ];
 
 const useActiveSection = (ids) => {
@@ -81,12 +81,12 @@ const Navbar = () => {
           <a href="#top" className="group flex items-center gap-2.5 rounded-full pl-1 pr-2 md:min-w-[150px]" aria-label="Back to top">
             <img
               src="/avatar.jpg"
-              alt={owner.name}
+              alt=""
               width="40"
               height="40"
               className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-volt/70 ring-offset-2 ring-offset-ink transition duration-500 group-hover:scale-110 group-hover:ring-volt"
             />
-            <span className="hidden font-display text-sm font-semibold tracking-tight text-mist sm:block">
+            <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-mist">
               {owner.name}
             </span>
           </a>
@@ -135,6 +135,13 @@ const Navbar = () => {
               className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-mist"
             >
               <FiLinkedin />
+            </a>
+            <a
+              href={`mailto:${owner.email}`}
+              aria-label="Email"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-mist"
+            >
+              <FiMail />
             </a>
           </div>
         </nav>

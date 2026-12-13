@@ -1,8 +1,7 @@
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiPlayCircle, FiSearch, FiX } from "react-icons/fi";
-import { projects } from "../data/projectsData";
-import { categories, categoryCounts, hexToRgba } from "../lib/portfolio";
+import { archiveCategories, archiveCategoryCounts, archiveProjects, hexToRgba } from "../lib/portfolio";
 import { ActionLink, ViewedBadge } from "../ui/ProjectLinks";
 import { EASE_OUT_EXPO } from "../ui/Reveal";
 import Reveal from "../ui/Reveal";
@@ -10,8 +9,6 @@ import SectionHeading, { Serif } from "../ui/SectionHeading";
 import SpotlightCard from "../ui/SpotlightCard";
 
 const ArchiveCard = forwardRef(({ project, isViewed, onOpen }, ref) => {
-  const extraTech = project.tech.length - 4;
-
   return (
     <SpotlightCard
       ref={ref}
@@ -46,12 +43,11 @@ const ArchiveCard = forwardRef(({ project, isViewed, onOpen }, ref) => {
       <p className="line-clamp-3 mt-4 text-sm leading-6 text-white/55">{project.description}</p>
 
       <div className="mt-5 flex flex-wrap gap-1.5">
-        {project.tech.slice(0, 4).map((tech) => (
+        {project.tech.map((tech) => (
           <span key={tech} className="chip">
             {tech}
           </span>
         ))}
-        {extraTech > 0 ? <span className="chip text-white/40">+{extraTech}</span> : null}
       </div>
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
@@ -96,7 +92,7 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    return projects.filter((project) => {
+    return archiveProjects.filter((project) => {
       const matchesCategory = activeCategory === "All" || project.category === activeCategory;
       if (!matchesCategory) {
         return false;
@@ -128,13 +124,13 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
       <div className="shell">
         <SectionHeading
           index="03"
-          eyebrow="Project archive"
+          eyebrow="More projects"
           title={
             <>
-              All projects, <Serif className="text-volt">in one place</Serif>.
+              Everything else,
+              <br className="hidden sm:block" /> <Serif className="text-volt">in one place</Serif>.
             </>
           }
-          description="Filter by discipline, or search by name, technology or keyword: try React, PostgreSQL, NLP or Arduino."
         />
 
         <Reveal className="mb-10 flex flex-col gap-5">
@@ -170,7 +166,7 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
 
           <LayoutGroup id="archive-filters">
             <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by category">
-              {categories.map((category) => {
+              {archiveCategories.map((category) => {
                 const isActive = activeCategory === category;
                 return (
                   <button
@@ -193,7 +189,7 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
                     ) : null}
                     <span className="relative">{category}</span>
                     <span className={`relative font-mono text-[10px] ${isActive ? "text-ink/60" : "text-white/35"}`}>
-                      {categoryCounts[category]}
+                      {archiveCategoryCounts[category]}
                     </span>
                   </button>
                 );
@@ -205,7 +201,7 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
         <div className="mb-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">
           <span>
             Showing <span className="text-mist">{String(filteredProjects.length).padStart(2, "0")}</span> /{" "}
-            {String(projects.length).padStart(2, "0")}
+            {String(archiveProjects.length).padStart(2, "0")}
           </span>
           {activeCategory !== "All" || query ? (
             <button type="button" onClick={resetFilters} className="text-white/50 transition hover:text-volt">

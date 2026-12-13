@@ -6,8 +6,6 @@ import Reveal from "../ui/Reveal";
 import SectionHeading, { Serif } from "../ui/SectionHeading";
 import SpotlightCard from "../ui/SpotlightCard";
 
-const VISIBLE_TECH = 6;
-
 const pad = (value) => String(value).padStart(2, "0");
 
 const ProjectVisual = ({ project, index, total, onOpen }) => (
@@ -80,8 +78,6 @@ const ProjectVisual = ({ project, index, total, onOpen }) => (
 );
 
 const ProjectContent = ({ project, isViewed, onOpen }) => {
-  const extraTech = project.tech.length - VISIBLE_TECH;
-
   return (
     <div className="flex h-full flex-col p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-2.5">
@@ -123,16 +119,11 @@ const ProjectContent = ({ project, isViewed, onOpen }) => {
 
       <div className="mt-auto flex flex-col gap-4 pt-5 xl:flex-row xl:items-end xl:justify-between">
         <div className="flex flex-wrap gap-1.5">
-          {project.tech.slice(0, VISIBLE_TECH).map((tech) => (
+          {project.tech.map((tech) => (
             <span key={tech} className="chip">
               {tech}
             </span>
           ))}
-          {extraTech > 0 ? (
-            <span className="chip text-white/40" title={project.tech.slice(VISIBLE_TECH).join(", ")}>
-              +{extraTech}
-            </span>
-          ) : null}
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           <ActionLink
@@ -187,7 +178,7 @@ const FeaturedWork = ({ isViewed, markViewed }) => (
     <div className="shell">
       <SectionHeading
         index="01"
-        eyebrow="Selected work"
+        eyebrow="Featured projects"
         title={
           <>
             Products I've <Serif className="text-volt">shipped</Serif>.
