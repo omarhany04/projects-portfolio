@@ -120,7 +120,12 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
   };
 
   return (
-    <section id="archive" className="relative py-24 sm:py-32">
+    <section id="archive" className="relative isolate py-24 sm:py-32">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute left-1/2 top-0 h-px w-[80%] -translate-x-1/2 hairline" />
+        <div className="absolute left-1/2 top-24 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-volt/[0.06] blur-[140px]" />
+      </div>
+
       <div className="shell">
         <SectionHeading
           title={

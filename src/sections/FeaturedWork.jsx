@@ -6,9 +6,7 @@ import Reveal from "../ui/Reveal";
 import SectionHeading, { Serif } from "../ui/SectionHeading";
 import SpotlightCard from "../ui/SpotlightCard";
 
-const pad = (value) => String(value).padStart(2, "0");
-
-const ProjectVisual = ({ project, index, total, onOpen }) => (
+const ProjectVisual = ({ project, onOpen }) => (
   <div
     className="relative h-60 overflow-hidden rounded-[20px] border border-white/[0.06] sm:h-72 lg:h-full lg:min-h-[320px]"
     style={{
@@ -23,16 +21,13 @@ const ProjectVisual = ({ project, index, total, onOpen }) => (
       {project.mark}
     </span>
 
-    <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+    <div className="absolute left-4 top-4">
       <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75 backdrop-blur">
         <span className="relative flex h-1.5 w-1.5">
           <span className="absolute inset-0 animate-pulse-dot rounded-full bg-emerald-400" />
           <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
         </span>
         {project.demoLabel === "Demo Video" ? "Demo video" : "Live"}
-      </span>
-      <span className="font-mono text-[11px] text-white/45">
-        {pad(index + 1)} / {pad(total)}
       </span>
     </div>
 
@@ -143,7 +138,7 @@ const ProjectContent = ({ project, isViewed, onOpen }) => {
   );
 };
 
-const FeaturedCard = ({ project, index, total, isViewed, onOpen }) => {
+const FeaturedCard = ({ project, index, isViewed, onOpen }) => {
   const reversed = index % 2 === 1;
 
   return (
@@ -164,7 +159,7 @@ const FeaturedCard = ({ project, index, total, isViewed, onOpen }) => {
           }`}
         >
           <div className={`p-2.5 ${reversed ? "lg:order-first" : "lg:order-last"}`}>
-            <ProjectVisual project={project} index={index} total={total} onOpen={onOpen} />
+            <ProjectVisual project={project} onOpen={onOpen} />
           </div>
           <ProjectContent project={project} isViewed={isViewed} onOpen={onOpen} />
         </div>
@@ -182,7 +177,7 @@ const FeaturedWork = ({ isViewed, markViewed }) => (
             Products I've <Serif className="text-volt">shipped</Serif>.
           </>
         }
-        description={`${featuredProjects.length} flagship builds: AI tools, marketplaces and interactive experiences. Every one is live on the web, with its source open on GitHub.`}
+        description="AI tools, marketplaces and interactive experiences. Every one is live on the web, with its source open on GitHub."
       />
 
       <div className="flex flex-col gap-5">
@@ -191,7 +186,6 @@ const FeaturedWork = ({ isViewed, markViewed }) => (
             key={project.id}
             project={project}
             index={index}
-            total={featuredProjects.length}
             isViewed={isViewed(project.id)}
             onOpen={() => markViewed(project.id)}
           />
