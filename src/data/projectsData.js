@@ -84,6 +84,19 @@ export const productionProjects = [
     description:
       "A bilingual mobile and accessories storefront combining product sales, cash-on-delivery ordering, nationwide shipping, repair booking, and physical branch discovery.",
     features: ["Online commerce", "Repair booking", "Branch integration"]
+  },
+  {
+    id: "c-innovation",
+    title: "C-Innovation",
+    domain: "cinnovation.net",
+    url: "https://cinnovation.net/",
+    sector: "HR & Workforce",
+    mark: "CI",
+    logo: "/logos/production/cinnovation.svg",
+    color: "#3a72f6",
+    description:
+      "A bilingual corporate website for a Saudi HR and workforce outsourcing firm, presenting six service lines, recruitment across eight nationalities, sectors served, and inquiry flows.",
+    features: ["Arabic & English", "Workforce outsourcing", "Lead generation"]
   }
 ];
 

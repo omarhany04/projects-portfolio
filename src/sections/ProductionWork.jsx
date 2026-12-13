@@ -16,7 +16,7 @@ const ProductionCard = ({ project, index, isViewed, onOpen }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.9, delay: (index % 3) * 0.08, ease: EASE_OUT_EXPO }}
-    className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-800/80"
+    className="group flex h-full w-full flex-col overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-800/80"
   >
     {/* browser chrome */}
     <div className="flex h-11 items-center gap-3 border-b border-white/[0.06] bg-white/[0.02] px-4">
@@ -122,15 +122,17 @@ const ProductionWork = ({ isViewed, markViewed }) => (
         description="Commercial websites I designed, developed and launched end to end as the sole developer. Their repositories are private, but every product is live and ready to explore."
       />
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {/* Flex-wrap instead of grid so a short last row sits centred. */}
+      <div className="flex flex-wrap justify-center gap-4">
         {productionProjects.map((project, index) => (
-          <ProductionCard
-            key={project.id}
-            project={project}
-            index={index}
-            isViewed={isViewed(project.id)}
-            onOpen={() => markViewed(project.id)}
-          />
+          <div key={project.id} className="flex w-full md:w-[calc(50%-0.5rem)] xl:w-[calc((100%-2rem)/3)]">
+            <ProductionCard
+              project={project}
+              index={index}
+              isViewed={isViewed(project.id)}
+              onOpen={() => markViewed(project.id)}
+            />
+          </div>
         ))}
       </div>
     </div>
