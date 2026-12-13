@@ -181,6 +181,8 @@ export const projects = [
     mark: "3A",
     color: "#22c55e",
     image: "/logos/3arabety Logo.png",
+    imageFit: "contain",
+    imageBg: "#d9d9d8",
     demoUrl: "https://3arabety.vercel.app/",
     githubUrl: "https://github.com/omarhany04/3arabety",
     demoLabel: "Live Demo",

@@ -1,12 +1,29 @@
 import React from "react";
-import ProjectPortfolio from "./components/ProjectPortfolio";
 import ScrollProgress from "./components/ScrollProgress";
+import useViewedProjects from "./hooks/useViewedProjects";
+import FeaturedWork from "./sections/FeaturedWork";
+import Footer from "./sections/Footer";
+import Hero from "./sections/hero/Hero";
+import Navbar from "./sections/Navbar";
+import ProductionWork from "./sections/ProductionWork";
+import ProjectArchive from "./sections/ProjectArchive";
+import TechMarquee from "./sections/TechMarquee";
 
 function App() {
+  const { isViewed, markViewed } = useViewedProjects();
+
   return (
-    <div className="noise-bg relative min-h-screen">
+    <div className="relative min-h-screen">
       <ScrollProgress />
-      <ProjectPortfolio />
+      <Navbar />
+      <main>
+        <Hero />
+        <TechMarquee />
+        <FeaturedWork isViewed={isViewed} markViewed={markViewed} />
+        <ProductionWork isViewed={isViewed} markViewed={markViewed} />
+        <ProjectArchive isViewed={isViewed} markViewed={markViewed} />
+      </main>
+      <Footer />
     </div>
   );
 }

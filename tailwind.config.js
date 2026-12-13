@@ -4,136 +4,81 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        dark: {
-          50: "#e6e6ef",
-          100: "#c0c0d4",
-          200: "#9696b8",
-          300: "#6c6c9c",
-          400: "#4d4d87",
-          500: "#2e2e72",
-          600: "#29296a",
-          700: "#23235f",
-          800: "#1d1d55",
-          900: "#121242",
-          950: "#0a0a1a"
+        ink: {
+          DEFAULT: "#07070a",
+          900: "#0a0a0e",
+          800: "#0e0e14",
+          700: "#14141c",
+          600: "#1c1c26",
+          500: "#2a2a36"
         },
-        accent: {
-          DEFAULT: "#14b8a6",
-          light: "#5eead4",
-          dark: "#0f766e",
-          50: "#f0fdfa",
-          100: "#ccfbf1",
-          200: "#99f6e4",
-          300: "#5eead4",
-          400: "#2dd4bf",
-          500: "#14b8a6",
-          600: "#0d9488",
-          700: "#0f766e",
-          800: "#115e59",
-          900: "#134e4a"
+        volt: {
+          DEFAULT: "#c6ff3d",
+          soft: "#ddff8a",
+          deep: "#9ed41c"
         },
-        neon: {
-          blue: "#38bdf8",
-          purple: "#8b5cf6",
-          pink: "#f43f5e",
-          green: "#22c55e",
-          orange: "#f97316",
-          cyan: "#06b6d4"
-        }
+        iris: {
+          DEFAULT: "#7b61ff",
+          soft: "#a897ff"
+        },
+        mist: "#f4f4ef"
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "sans-serif"],
-        body: ['"Inter"', "sans-serif"],
-        mono: ['"JetBrains Mono"', "monospace"],
-        accent: ['"Syne"', "sans-serif"]
+        sans: ['"Geist"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['"Geist"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        mono: ['"Geist Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      },
+      letterSpacing: {
+        tightest: "-0.055em"
       },
       animation: {
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        "marquee-reverse": "marquee var(--marquee-duration, 40s) linear infinite reverse",
+        orbit: "orbit var(--orbit-duration, 60s) linear infinite",
+        "orbit-reverse": "orbit var(--orbit-duration, 60s) linear infinite reverse",
         float: "float 6s ease-in-out infinite",
-        "float-slow": "float 8s ease-in-out infinite",
-        "float-fast": "float 4s ease-in-out infinite",
-        "pulse-glow": "pulseGlow 2s ease-in-out infinite",
-        "gradient-x": "gradientX 5s ease infinite",
-        shimmer: "shimmer 2s linear infinite",
-        aurora: "aurora 10s ease-in-out infinite",
-        morph: "morph 8s ease-in-out infinite",
-        "slide-up": "slideUp 0.5s ease-out",
-        "slide-down": "slideDown 0.5s ease-out",
-        "fade-in": "fadeIn 0.5s ease-out",
-        blob: "blob 7s infinite"
+        "pulse-dot": "pulseDot 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "aurora-a": "auroraA 18s ease-in-out infinite",
+        "aurora-b": "auroraB 22s ease-in-out infinite",
+        "scroll-line": "scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+        sheen: "sheen 3.6s ease-in-out infinite"
       },
       keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" }
+        },
+        orbit: {
+          to: { transform: "rotate(360deg)" }
+        },
         float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" }
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-12px)" }
         },
-        pulseGlow: {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(108, 99, 255, 0.3)" },
-          "50%": { boxShadow: "0 0 40px rgba(108, 99, 255, 0.6)" }
+        pulseDot: {
+          "0%": { transform: "scale(1)", opacity: "0.7" },
+          "70%, 100%": { transform: "scale(2.6)", opacity: "0" }
         },
-        gradientX: {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" }
+        auroraA: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "33%": { transform: "translate3d(6%, -8%, 0) scale(1.08)" },
+          "66%": { transform: "translate3d(-5%, 6%, 0) scale(0.95)" }
         },
-        shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" }
+        auroraB: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(-8%, -6%, 0) scale(1.12)" }
         },
-        aurora: {
-          "0%, 100%": {
-            borderColor: "#6c63ff",
-            boxShadow: "0 0 30px rgba(108, 99, 255, 0.3)"
-          },
-          "25%": {
-            borderColor: "#00d4ff",
-            boxShadow: "0 0 30px rgba(0, 212, 255, 0.3)"
-          },
-          "50%": {
-            borderColor: "#a855f7",
-            boxShadow: "0 0 30px rgba(168, 85, 247, 0.3)"
-          },
-          "75%": {
-            borderColor: "#ec4899",
-            boxShadow: "0 0 30px rgba(236, 72, 153, 0.3)"
-          }
+        scrollLine: {
+          "0%": { transform: "scaleY(0)", transformOrigin: "top" },
+          "45%": { transform: "scaleY(1)", transformOrigin: "top" },
+          "55%": { transform: "scaleY(1)", transformOrigin: "bottom" },
+          "100%": { transform: "scaleY(0)", transformOrigin: "bottom" }
         },
-        morph: {
-          "0%, 100%": { borderRadius: "60% 40% 30% 70%/60% 30% 70% 40%" },
-          "50%": { borderRadius: "30% 60% 70% 40%/50% 60% 30% 60%" }
-        },
-        slideUp: {
-          "0%": { transform: "translateY(100px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" }
-        },
-        slideDown: {
-          "0%": { transform: "translateY(-100px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" }
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" }
-        },
-        blob: {
-          "0%": { transform: "translate(0px, 0px) scale(1)" },
-          "33%": { transform: "translate(30px, -50px) scale(1.1)" },
-          "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
-          "100%": { transform: "translate(0px, 0px) scale(1)" }
+        sheen: {
+          "0%, 60%": { transform: "translateX(-120%) skewX(-20deg)" },
+          "100%": { transform: "translateX(220%) skewX(-20deg)" }
         }
-      },
-      backgroundSize: {
-        300: "300% 300%"
-      },
-      backdropBlur: {
-        xs: "2px"
-      },
-      boxShadow: {
-        "glow-sm": "0 0 15px rgba(108, 99, 255, 0.3)",
-        glow: "0 0 30px rgba(108, 99, 255, 0.4)",
-        "glow-lg": "0 0 60px rgba(108, 99, 255, 0.5)",
-        "glow-xl": "0 0 100px rgba(108, 99, 255, 0.6)",
-        "neon-blue": "0 0 30px rgba(0, 212, 255, 0.4)",
-        "neon-purple": "0 0 30px rgba(168, 85, 247, 0.4)",
-        "neon-pink": "0 0 30px rgba(236, 72, 153, 0.4)",
-        "inner-glow": "inset 0 0 30px rgba(108, 99, 255, 0.1)"
       }
     }
   },
