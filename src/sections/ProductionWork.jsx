@@ -114,8 +114,6 @@ const ProductionWork = ({ isViewed, markViewed }) => (
 
     <div className="shell">
       <SectionHeading
-        index="02"
-        eyebrow="Commercial work"
         title={
           <>
             Solo-built. <Serif className="text-volt">Live</Serif> in production.

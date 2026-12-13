@@ -123,8 +123,6 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
     <section id="archive" className="relative py-24 sm:py-32">
       <div className="shell">
         <SectionHeading
-          index="03"
-          eyebrow="More projects"
           title={
             <>
               Everything else,

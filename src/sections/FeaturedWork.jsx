@@ -177,8 +177,6 @@ const FeaturedWork = ({ isViewed, markViewed }) => (
   <section id="work" className="relative py-24 sm:py-32">
     <div className="shell">
       <SectionHeading
-        index="01"
-        eyebrow="Featured projects"
         title={
           <>
             Products I've <Serif className="text-volt">shipped</Serif>.
