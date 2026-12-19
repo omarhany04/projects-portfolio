@@ -71,7 +71,7 @@ const Ring = ({ items, radius, duration, reverse = false, tile }) => (
 const LogoOrbit = ({ className = "" }) => (
   <motion.div
     aria-hidden="true"
-    className={`pause-on-hover relative aspect-square w-[var(--size)] [--size:300px] sm:[--size:380px] lg:[--size:440px] xl:[--size:500px] ${className}`}
+    className={`relative aspect-square w-[var(--size)] [--size:300px] sm:[--size:380px] lg:[--size:440px] xl:[--size:500px] ${className}`}
     initial={{ opacity: 0, scale: 0.85, rotate: -12 }}
     animate={{ opacity: 1, scale: 1, rotate: 0 }}
     transition={{ duration: 1.6, delay: 0.35, ease: EASE_OUT_EXPO }}

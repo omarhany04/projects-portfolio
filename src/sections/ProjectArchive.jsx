@@ -148,23 +148,18 @@ const ProjectArchive = ({ isViewed, markViewed }) => {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects, stacks, keywords…"
-              className="h-14 w-full rounded-full border border-white/10 bg-white/[0.03] pl-14 pr-28 text-[15px] text-mist outline-none backdrop-blur transition placeholder:text-white/30 focus:border-volt/50 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(198,255,61,0.08)]"
+              className="h-14 w-full rounded-full border border-white/10 bg-white/[0.03] pl-14 pr-14 text-[15px] text-mist outline-none backdrop-blur transition placeholder:text-white/30 focus:border-volt/50 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(198,255,61,0.08)]"
             />
-            <span className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/50 transition hover:bg-white/10 hover:text-mist"
-                >
-                  <FiX aria-hidden="true" />
-                </button>
-              ) : null}
-              <kbd className="hidden h-7 min-w-7 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-2 font-mono text-xs text-white/45 sm:flex">
-                /
-              </kbd>
-            </span>
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white/50 transition hover:bg-white/10 hover:text-mist"
+              >
+                <FiX aria-hidden="true" />
+              </button>
+            ) : null}
           </label>
 
           <LayoutGroup id="archive-filters">
