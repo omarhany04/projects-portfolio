@@ -83,10 +83,7 @@ const ProductionCard = ({ project, index, isViewed, onOpen }) => (
       </div>
 
       <div className="mt-auto flex items-end justify-between gap-4 pt-7">
-        <div className="text-xs leading-5">
-          <p className="font-medium text-white/75">Sole developer</p>
-          <p className="text-white/35">Private source · Production</p>
-        </div>
+        <p className="text-xs leading-5 text-white/35">Private source · Production</p>
         <a
           href={project.url}
           target="_blank"
