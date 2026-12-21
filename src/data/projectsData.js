@@ -34,19 +34,6 @@ export const productionProjects = [
     features: ["Arabic & English", "Portfolio showcase", "Lead generation"]
   },
   {
-    id: "afnan-builder",
-    title: "Afnan Builder",
-    domain: "afnanbuilder.com",
-    url: "https://afnanbuilder.com/",
-    sector: "Construction",
-    mark: "AB",
-    logo: "/logos/production/afnan-builder.png",
-    color: "#eab308",
-    description:
-      "A construction company website presenting more than 30 years of expertise across interior and exterior work, consulting, project galleries, and direct inquiry paths.",
-    features: ["Service showcase", "Project galleries", "Lead capture"]
-  },
-  {
     id: "arabety-market",
     title: "Arabety Market",
     domain: "arabetymarket.com",
