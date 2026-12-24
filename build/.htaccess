@@ -1,0 +1,6 @@
+# Send www visitors to the main address so search engines see one site, not two.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.omarhany\.dev$ [NC]
+  RewriteRule ^(.*)$ https://omarhany.dev/$1 [R=301,L]
+</IfModule>

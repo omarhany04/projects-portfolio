@@ -7,7 +7,8 @@ const CountUp = ({ value, duration = 1.8, pad = 2, className = "" }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(reduceMotion ? value : 0);
+  // The prerendered page (no window) shows the real number instead of 00.
+  const [display, setDisplay] = useState(reduceMotion || typeof window === "undefined" ? value : 0);
 
   useEffect(() => {
     if (!inView) {

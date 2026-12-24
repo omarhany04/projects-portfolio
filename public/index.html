@@ -9,17 +9,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07070a" />
     <meta name="color-scheme" content="dark" />
+    <title>Omar Hany | Software Engineer Portfolio</title>
     <meta
       name="description"
-      content="Omar Hany projects portfolio featuring live production websites, shipped web apps, AI products, backend systems, data projects, security work, and embedded prototypes."
+      content="Omar Hany is a software engineer building live business websites, AI products and full-stack web apps. See the projects, with live demos and source code."
     />
-    <meta property="og:title" content="Omar Hany | Projects Portfolio" />
-    <meta
-      property="og:description"
-      content="Live production websites, AI products, full-stack platforms, and systems work, designed and built end to end."
-    />
+    <meta name="author" content="Omar Hany" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://omarhany.dev/" />
+    <!-- Link previews (WhatsApp, LinkedIn, Facebook, X) -->
     <meta property="og:type" content="website" />
-    <title>Omar Hany | Projects Portfolio</title>
+    <meta property="og:url" content="https://omarhany.dev/" />
+    <meta property="og:site_name" content="Omar Hany" />
+    <meta property="og:title" content="Omar Hany | Software Engineer Portfolio" />
+    <meta property="og:description" content="Live business websites, AI products and full-stack web apps, designed and built end to end." />
+    <meta property="og:image" content="https://omarhany.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Omar Hany, software engineer: projects portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +36,18 @@
     />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <!-- The build writes the page's content into #root (scripts/prerender.js). Animated parts start
+         hidden, so show them when there is no JavaScript to reveal them. -->
+    <noscript>
+      <style>
+        #root [style*="opacity:0"],
+        #root [style*="translateY(110%)"] {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+      </style>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>
