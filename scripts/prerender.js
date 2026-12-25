@@ -68,7 +68,12 @@ const structuredData = ({ owner }) => {
           "@type": "Person",
           "@id": personId,
           name: owner.name,
+          alternateName: "omarhany04",
           jobTitle: owner.role,
+          description: owner.summary,
+          disambiguatingDescription: owner.summary,
+          address: { "@type": "PostalAddress", addressLocality: owner.city, addressCountry: owner.country },
+          affiliation: { "@type": "CollegeOrUniversity", name: owner.university },
           url: SITE_URL,
           image: `${SITE_URL}avatar.jpg`,
           sameAs: [owner.linkedin, owner.github]
