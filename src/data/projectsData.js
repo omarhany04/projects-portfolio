@@ -1,25 +1,10 @@
 export const owner = {
   name: "Omar Hany",
   role: "Software Engineer",
-  city: "Alexandria",
-  country: "Egypt",
-  university: "Alexandria University",
-  // Tells search engines which Omar Hany this is; several developers in Egypt share the name.
-  summary:
-    "Software engineer and Computer and Communications Engineering student at Alexandria University, Egypt.",
-  about:
-    "I'm Omar Hany, a software engineer based in Alexandria, Egypt, studying Computer and Communications Engineering at Alexandria University. I build business websites, AI products and full-stack web apps, and most recently interned as a software engineer at Eventum Solutions.",
   github: "https://github.com/omarhany04",
   linkedin: "https://www.linkedin.com/in/omarhany04/",
   email: "omarhanyy24@gmail.com"
 };
-
-export const experience = [
-  { title: "Software Engineer Intern", place: "Eventum Solutions", period: "Jul – Sep 2026" },
-  { title: "Cloud Architect Intern (AWS)", place: "National Telecommunication Institute (NTI)", period: "Jul – Aug 2025" },
-  { title: "React Web Developer Intern", place: "Digital Egypt Pioneers Initiative (DEPI)", period: "Apr – Oct 2024" },
-  { title: "Computer and Communications Engineering", place: "Alexandria University", period: "2022 – 2027" }
-];
 
 export const productionProjects = [
   {

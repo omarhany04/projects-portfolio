@@ -1,7 +1,6 @@
 import React from "react";
 import ScrollProgress from "./components/ScrollProgress";
 import useViewedProjects from "./hooks/useViewedProjects";
-import About from "./sections/About";
 import FeaturedWork from "./sections/FeaturedWork";
 import Footer from "./sections/Footer";
 import Hero from "./sections/hero/Hero";
@@ -23,7 +22,6 @@ function App() {
         <FeaturedWork isViewed={isViewed} markViewed={markViewed} />
         <ProductionWork isViewed={isViewed} markViewed={markViewed} />
         <ProjectArchive isViewed={isViewed} markViewed={markViewed} />
-        <About />
       </main>
       <Footer />
     </div>
